@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Location Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🌍 Live Location Tracker</h1>
+        <p>Track your real-time location with precision</p>
+      </header>
+
+      <div class="controls">
+        <button id="startTracking" class="btn btn-primary">
+          <span class="icon">📍</span>
+          Start Tracking
+        </button>
+        <button id="stopTracking" class="btn btn-secondary" disabled>
+          <span class="icon">⏹️</span>
+          Stop Tracking
+        </button>
+        <button id="getCurrentLocation" class="btn btn-accent">
+          <span class="icon">🎯</span>
+          Get Current Location
+        </button>
+      </div>
+
+      <div class="status-panel">
+        <div class="status-item">
+          <span class="label">Status:</span>
+          <span id="status" class="status-inactive">Inactive</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Accuracy:</span>
+          <span id="accuracy">--</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Last Update:</span>
+          <span id="lastUpdate">Never</span>
+        </div>
+      </div>
+
+      <div class="location-info">
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>📐 Coordinates</h3>
+            <div class="coordinate-item">
+              <span class="coord-label">Latitude:</span>
+              <span id="latitude" class="coord-value">--</span>
+            </div>
+            <div class="coordinate-item">
+              <span class="coord-label">Longitude:</span>
+              <span id="longitude" class="coord-value">--</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>⚡ Movement</h3>
+            <div class="coordinate-item">
+              <span class="coord-label">Speed:</span>
+              <span id="speed" class="coord-value">-- km/h</span>
+            </div>
+            <div class="coordinate-item">
+              <span class="coord-label">Heading:</span>
+              <span id="heading" class="coord-value">--°</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>🏠 Address</h3>
+            <div id="address" class="address-text">
+              Click "Get Current Location" to fetch address
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <h3>📍 Live Map</h3>
+        <div id="map"></div>
+      </div>
+
+      <div class="location-history">
+        <h3>📊 Location History</h3>
+        <div class="history-controls">
+          <button id="clearHistory" class="btn btn-danger">
+            Clear History
+          </button>
+          <button id="exportHistory" class="btn btn-accent">Export Data</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-state">
+            No location data yet. Start tracking to see history.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="errorModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>⚠️ Error</h2>
+        <p id="errorMessage"></p>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
